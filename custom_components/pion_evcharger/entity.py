@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eric Rosenquist @rosenqui
 """PionEvChargerEntity class."""
 
 from __future__ import annotations

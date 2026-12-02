@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eric Rosenquist @rosenqui
 """Binary sensor platform for pion_evcharger."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eric Rosenquist @rosenqui
 """
 Custom integration to integrate Pion Power Elite EV chargers with Home Assistant.
 

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eric Rosenquist @rosenqui
 """Constants for pion_evcharger."""
 
 from logging import Logger, getLogger
