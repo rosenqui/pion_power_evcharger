@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eric Rosenquist @rosenqui
 """Sensor platform for pion_evcharger."""
 
 from __future__ import annotations
@@ -42,8 +43,9 @@ ENTITY_DESCRIPTIONS = (
         device_class=SensorDeviceClass.CURRENT,
         native_unit_of_measurement=UnitOfElectricCurrent.MILLIAMPERE,
         entity_category=EntityCategory.DIAGNOSTIC,
-        translation_key="leakage_current",
+        state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
+        translation_key="leakage_current",
     ),
     SensorEntityDescription(
         key="90100204",
@@ -51,16 +53,18 @@ ENTITY_DESCRIPTIONS = (
         device_class=SensorDeviceClass.CURRENT,
         native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
         entity_category=EntityCategory.DIAGNOSTIC,
-        translation_key="max_current",
+        state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
+        translation_key="max_current",
     ),
     SensorEntityDescription(
         key="90100206",
         name="Current",
         device_class=SensorDeviceClass.CURRENT,
         native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
-        translation_key="current",
+        state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
+        translation_key="current",
     ),
     SensorEntityDescription(
         key="90100210",
@@ -68,8 +72,9 @@ ENTITY_DESCRIPTIONS = (
         device_class=SensorDeviceClass.TEMPERATURE,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         entity_category=EntityCategory.DIAGNOSTIC,
-        translation_key="plug_temperature",
+        state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=0,
+        translation_key="plug_temperature",
     ),
     SensorEntityDescription(
         key="90100211",
@@ -77,14 +82,16 @@ ENTITY_DESCRIPTIONS = (
         device_class=SensorDeviceClass.TEMPERATURE,
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         entity_category=EntityCategory.DIAGNOSTIC,
-        translation_key="male_connector_temperature",
+        state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=0,
+        translation_key="male_connector_temperature",
     ),
     SensorEntityDescription(
         key="90100300",
         name="Voltage",
         device_class=SensorDeviceClass.VOLTAGE,
         native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=0,
         translation_key="voltage",
     ),
@@ -93,6 +100,7 @@ ENTITY_DESCRIPTIONS = (
         name="Power",
         device_class=SensorDeviceClass.POWER,
         native_unit_of_measurement=UnitOfPower.KILO_WATT,
+        state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
         translation_key="power",
     ),

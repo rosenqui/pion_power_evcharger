@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Eric Rosenquist @rosenqui
 """Adds config flow for PionEvCharger."""
 
 from __future__ import annotations
