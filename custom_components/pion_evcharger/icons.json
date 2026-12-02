@@ -1,5 +1,13 @@
 {
   "entity": {
+    "button": {
+      "start_charge": {
+        "default": "mdi:ev-station"
+      },
+      "stop_charge": {
+        "default": "mdi:power-plug-off"
+      }
+    },
     "sensor": {
       "daily_charging_sessions": {
         "default": "mdi:counter"
