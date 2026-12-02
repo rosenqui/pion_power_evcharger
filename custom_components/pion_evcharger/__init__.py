@@ -33,6 +33,8 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS: list[Platform] = [
     Platform.SENSOR,
     Platform.BINARY_SENSOR,
+    Platform.BUTTON,
+    Platform.NUMBER,
 ]
 
 
@@ -97,6 +99,11 @@ async def async_setup_entry(
 
     # https://developers.home-assistant.io/docs/integration_fetching_data#coordinated-single-api-poll-for-data-for-all-entities
     await coordinator.async_config_entry_first_refresh()
+
+    device_data = cast("PionEvChargerDeviceData", coordinator.data)
+    max_current = device_data.device_data.get("90100204")
+    if max_current is not None:
+        config_entry.runtime_data.charge_settings.current = min(40, max(6, round(float(max_current.signal_value))))
 
     await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
     config_entry.async_on_unload(config_entry.add_update_listener(async_reload_entry))

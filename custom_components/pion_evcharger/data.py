@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -18,12 +18,21 @@ type PionEvChargerConfigEntry = ConfigEntry[PionEvChargerData]
 
 
 @dataclass
+class PionEvChargerChargeSettings:
+    """User-adjustable settings used by the charge buttons."""
+
+    current: int = 6
+    duration: int = 24
+
+
+@dataclass
 class PionEvChargerData:
     """Configuration data for the PionEvCharger integration."""
 
     client: PionPowerAPIClient
     coordinator: PionEvChargerDataUpdateCoordinator
     integration: Integration
+    charge_settings: PionEvChargerChargeSettings = field(default_factory=PionEvChargerChargeSettings)
 
 
 @dataclass

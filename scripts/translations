@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+
+cd "$(dirname "$0")/.."
+
+for file in custom_components/*/strings.json; do
+  dir=$(dirname "$file")
+  mkdir -p "$dir/translations"
+  cp "$file" "$dir/translations/en.json"
+done

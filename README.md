@@ -7,6 +7,14 @@ If you can sign in and see your charger and its data in the
 [Pion Power Web UI](https://evcharger.pionpower.ca/PionPowerCustomer/#/login),
 then this integration should work.
 
+## Controls
+
+The integration provides Start charging and Stop charging button entities for
+each configured charger. Set the charge current (6-40 A) and charge duration
+(1-24 h) number entities before pressing Start charging. The defaults are the
+charger's reported maximum current (or 6 A if unavailable) and 24 hours;
+changed values are restored after a Home Assistant restart.
+
 ## Caution
 
 This integration uses the same APIs as the web UI, and the web

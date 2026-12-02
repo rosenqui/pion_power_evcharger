@@ -1,31 +1,153 @@
 {
-    "title": "[%key:component::pion_evcharger::title%]",
-    "config": {
-        "step": {
-            "reauth_confirm": {
-                "title": "[%key:common::config_flow::title::reauth%]",
-                "description": "[%key:component::pion_evcharger::config::step::reauth_confirm::description%]"
-            },
-            "select_device": {
-                "title": "[%key:component::pion_evcharger::config::step::select_device::title%]",
-                "description": "[%key:component::pion_evcharger::config::step::select_device::description%]",
-                "data": {
-                    "pion_device_code": "[%key:component::pion_evcharger::config::step::select_device::data::pion_device_code%]"
-                }
-            },
-            "select_station": {
-                "title": "[%key:component::pion_evcharger::config::step::select_station::title%]",
-                "description": "[%key:component::pion_evcharger::config::step::select_station::description%]",
-                "data": {
-                    "pion_station_code": "[%key:component::pion_evcharger::config::step::select_station::data::pion_station_code%]"
-                }
-            }
-        },
-        "abort": {
-            "already_configured": "[%key:component::pion_evcharger::config::abort::already_configured%]",
-            "no_devices": "[%key:component::pion_evcharger::config::abort::no_devices%]",
-            "no_stations": "[%key:component::pion_evcharger::config::abort::no_stations%]",
-            "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]"
+  "title": "Pion Power EV Charger",
+  "config": {
+    "step": {
+      "reauth_confirm": {
+        "title": "Authentication expired for {name}",
+        "description": "The Pion EV Charger integration needs to re-authenticate your account."
+      },
+      "select_device": {
+        "title": "Select EV Charger",
+        "description": "Select the EV charger you want to configure",
+        "data": {
+          "pion_device_code": "EV charger name"
         }
+      },
+      "select_station": {
+        "title": "Select House",
+        "description": "Select the house that contains the EV charger you want to configure",
+        "data": {
+          "pion_station_code": "House"
+        }
+      },
+      "user": {
+        "description": "If you need help with the configuration have a look here: {documentation_url}",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This entry is already configured.",
+      "no_devices": "No EV chargers found for the selected house.",
+      "no_stations": "No houses were found in the account.",
+      "reauth_successful": "Re-authentication was successful. The configuration entry has been updated with the new credentials."
+    },
+    "error": {
+      "auth": "Email/Password is wrong.",
+      "connection": "Unable to connect to the server.",
+      "unknown": "Unknown error occurred."
     }
+  },
+  "services": {
+    "start_charge": {
+      "name": "Start Charge",
+      "description": "Ask the EV charger to start charging",
+      "fields": {
+        "device_id": {
+          "name": "Charger",
+          "description": "Target EV charger"
+        },
+        "current": {
+          "name": "Current",
+          "description": "Charging current in Amperes (A)"
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Charging duration in hours (h)"
+        }
+      }
+    },
+    "stop_charge": {
+      "name": "Stop Charge",
+      "description": "Ask the EV charger to stop charging",
+      "fields": {
+        "device_id": {
+          "name": "Charger",
+          "description": "Target EV charger"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "start_charge": {
+        "name": "Start charging"
+      },
+      "stop_charge": {
+        "name": "Stop charging"
+      }
+    },
+    "number": {
+      "charge_current": {
+        "name": "Charge current"
+      },
+      "charge_duration": {
+        "name": "Charge duration"
+      }
+    },
+    "sensor": {
+      "reason_for_stopping_charging": {
+        "name": "Reason for stopping charging"
+      },
+      "leakage_current": {
+        "name": "Leakage current"
+      },
+      "max_current": {
+        "name": "Max current"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "plug_temperature": {
+        "name": "Plug temperature"
+      },
+      "male_connector_temperature": {
+        "name": "Male Connector temperature"
+      },
+      "voltage": {
+        "name": "Voltage"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "daily_charging_energy": {
+        "name": "Daily charging energy"
+      },
+      "daily_charging_duration": {
+        "name": "Daily charging duration"
+      },
+      "daily_charging_sessions": {
+        "name": "Daily charging sessions"
+      },
+      "monthly_charging_energy": {
+        "name": "Monthly charging energy"
+      },
+      "monthly_charging_duration": {
+        "name": "Monthly charging duration"
+      },
+      "monthly_charging_sessions": {
+        "name": "Monthly charging sessions"
+      },
+      "yearly_charging_energy": {
+        "name": "Yearly charging energy"
+      },
+      "yearly_charging_duration": {
+        "name": "Yearly charging duration"
+      },
+      "yearly_charging_sessions": {
+        "name": "Yearly charging sessions"
+      },
+      "total_charging_energy": {
+        "name": "Total charging energy"
+      },
+      "total_charging_duration": {
+        "name": "Total charging duration"
+      },
+      "total_charging_sessions": {
+        "name": "Total charging sessions"
+      }
+    }
+  }
 }
