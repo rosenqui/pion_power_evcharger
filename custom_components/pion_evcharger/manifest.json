@@ -1,6 +1,9 @@
 {
   "domain": "pion_evcharger",
   "name": "Pion Power EV Charger",
+  "categories": [
+    "energy.ev_charging"
+  ],
   "codeowners": [
     "@rosenqui"
   ],
