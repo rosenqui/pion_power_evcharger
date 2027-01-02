@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Eric Rosenquist @rosenqui
+# Copyright (c) 2026-2027 Eric Rosenquist @rosenqui
 """Adds config flow for PionEvCharger."""
 
 from __future__ import annotations
@@ -6,11 +6,11 @@ from __future__ import annotations
 import hashlib
 import typing as t
 
-import voluptuous as vol
+import probatio as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.helpers import selector
-from homeassistant.helpers.httpx_client import get_async_client
+from homeassistant.helpers.httpx_client import create_async_httpx_client
 from homeassistant.loader import async_get_loaded_integration
 from pion_power_api import Device, PionApiError, PionAuthError, PionConnectionError, PionPowerAPIClient, Station
 
@@ -45,7 +45,7 @@ class PionEvChargerFlowHandler(ConfigFlow, domain=DOMAIN):
                     base_url=DEFAULT_URL,
                     username=user_input[CONF_EMAIL],
                     password=user_input[CONF_PASSWORD],
-                    httpx_client=get_async_client(self.hass),
+                    httpx_client=create_async_httpx_client(self.hass),
                 )
                 await self._client.login()
             except PionAuthError as exception:
@@ -94,7 +94,7 @@ class PionEvChargerFlowHandler(ConfigFlow, domain=DOMAIN):
 
     async def async_step_reauth(self, entry_data: t.Mapping[str, t.Any]) -> ConfigFlowResult:  # noqa: ARG002
         """Perform reauth upon an API authentication error."""
-        self.reauth_entry = self.hass.config_entries.async_get_entry(self.context["entry_id"])
+        self.reauth_entry = self._get_reauth_entry()
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(self, user_input: dict[str, t.Any] | None = None) -> ConfigFlowResult:

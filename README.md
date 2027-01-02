@@ -28,20 +28,21 @@ when accessing the web UI.
 
 # Installation
 
-Home Assistant version 2026.3.2 or newer is required.
+Home Assistant version 2026.11.3 or newer is required. To install the integration,
+follow these steps:
 
-This code is still a work-in-progress, so it's not yet part of the
-[Home Assistant Marketplace](https://www.hacs.xyz/) and needs to be
-manually added to the list of marketplace integrations.
+1. In Home Assistant, go to **Settings → Marketplace**.
+2. Search for "Pion Power EV Charger" and open its listing.
+3. Select **Install**, review the version in the dialog, and
+   select **Install** again to confirm.
+4. Restart Home Assistant if prompted.
 
-The Marketplace was previously known as the Home Assistant Community Store,
-or "HACS", but was renamed in Home Assistant version 2026.11.
+Once the integration has been added and the restart (if required) has been
+performed, do the following:
 
-Adding the repository to Marketeplace is a one-time task, and can be done by clicking the button below:
-
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=rosenqui&repository=pion_power_evcharger&category=integration)
-
-Once the repository has been added, Marketplace will keep the component up to date.
+1. Proceed to **Settings → Devices & Services → Add Integration**.
+2. Search for "Pion Power EV Charger" and select it from the list.
+3. Follow the setup wizard to enter your account details and select your charger.
 
 # GreenMiles Reward Program
 
