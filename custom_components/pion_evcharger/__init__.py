@@ -157,8 +157,7 @@ def _get_coordinator_from_device(hass: HomeAssistant, call: ServiceCall) -> Pion
         (
             candidate
             for config_entry_id in device_entry.config_entries
-            if (candidate := hass.config_entries.async_get_entry(config_entry_id)) is not None
-            and candidate.domain == DOMAIN
+            if (candidate := hass.config_entries.async_get_entry(config_entry_id)) is not None and candidate.domain == DOMAIN
         ),
         None,
     )
